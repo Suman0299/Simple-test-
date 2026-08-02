@@ -1,299 +1,628 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang='en'>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Computer Science Student</title>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <meta name='description' content='Portfolio website for Aye Myat Mon, web developer building polished digital experiences.'>
+    <title>Aye Myat Mon | Web Developer Portfolio</title>
     <style>
         :root {
-            color-scheme: light;
-            font-family: Arial, Helvetica, sans-serif;
-            --bg: #0f172a;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --accent: #2563eb;
-            --accent-2: #38bdf8;
+            color-scheme: dark;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --bg: #090d20;
+            --surface: rgba(8, 13, 31, 0.92);
+            --surface-soft: rgba(255, 255, 255, 0.06);
+            --text: #eef4ff;
+            --muted: #94a3b8;
+            --accent: #7c3aed;
+            --accent-2: #22d3ee;
+            --accent-soft: #c4b5fd;
+            --border: rgba(255, 255, 255, 0.14);
+            --shadow: 0 32px 100px rgba(0, 0, 0, 0.24);
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
             margin: 0;
-            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, rgba(124, 58, 237, 0.18), transparent 28%),
+                        radial-gradient(circle at bottom right, rgba(34, 211, 238, 0.16), transparent 24%),
+                        linear-gradient(145deg, #090d20 0%, #111827 100%);
             color: var(--text);
             line-height: 1.6;
         }
 
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.04), transparent 40%);
+            pointer-events: none;
+        }
+
         .page {
-            max-width: 1100px;
+            position: relative;
+            z-index: 1;
+            max-width: 1140px;
             margin: 0 auto;
-            padding: 24px;
+            padding: 32px 24px 48px;
         }
 
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 18px 24px;
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 20px 26px;
+            background: rgba(6, 10, 26, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+            margin-bottom: 32px;
         }
 
-        .logo {
+        .brand {
             margin: 0;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: white;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: white;
+            font-weight: 800;
+            box-shadow: 0 16px 28px rgba(124, 58, 237, 0.22);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
         }
 
         .nav-links a {
-            margin-left: 16px;
+            color: var(--muted);
             text-decoration: none;
-            color: var(--text);
             font-weight: 600;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
         }
 
         .hero,
         .section {
-            background: var(--card);
-            border-radius: 20px;
-            padding: 28px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-            margin-bottom: 20px;
+            background: rgba(9, 14, 32, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
         }
 
         .hero {
             display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 24px;
+            grid-template-columns: 1.75fr 1fr;
+            gap: 36px;
             align-items: center;
         }
 
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            background: rgba(124, 58, 237, 0.12);
+            color: #e5d9ff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            max-width: fit-content;
+        }
+
         .hero h1 {
-            font-size: 2.2rem;
-            margin: 0 0 10px;
-            color: var(--bg);
+            margin: 0;
+            font-size: clamp(3rem, 4.25vw, 4.5rem);
+            line-height: 0.98;
+            letter-spacing: -0.04em;
+            color: white;
         }
 
         .hero p {
-            margin: 0 0 16px;
+            margin: 0;
+            max-width: 48rem;
             color: var(--muted);
-        }
-
-        .badge {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            color: white;
-            padding: 8px 12px;
-            border-radius: 999px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 12px;
+            font-size: 1.05rem;
         }
 
         .btn-group {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 18px;
         }
 
         .btn {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 160px;
+            padding: 14px 22px;
+            border-radius: 18px;
             text-decoration: none;
-            padding: 10px 16px;
-            border-radius: 10px;
             font-weight: 700;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px rgba(124, 58, 237, 0.25);
         }
 
         .btn-primary {
-            background: var(--accent);
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
             color: white;
         }
 
         .btn-secondary {
-            background: #e2e8f0;
-            color: var(--text);
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.14);
         }
 
-        .profile-box {
-            background: linear-gradient(135deg, #eff6ff, #dbeafe);
-            padding: 20px;
-            border-radius: 16px;
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 12px;
+        }
+
+        .stat {
+            padding: 22px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             text-align: center;
+            color: white;
         }
 
-        .profile-box .avatar {
-            width: 110px;
-            height: 110px;
+        .stat h4 {
+            margin: 0;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .stat p {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .profile-card {
+            position: relative;
+            padding: 34px 28px;
+            border-radius: 32px;
+            background: linear-gradient(180deg, rgba(124, 58, 237, 0.16), rgba(34, 211, 238, 0.12));
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            inset: -12%;
+            background: radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.2), transparent 40%);
+            opacity: 0.35;
+        }
+
+        .profile-card::after {
+            content: '';
+            position: absolute;
+            right: -30%;
+            top: -30%;
+            width: 220px;
+            height: 220px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            margin: 0 auto 12px;
+            background: rgba(255, 255, 255, 0.08);
+            filter: blur(28px);
+        }
+
+        .profile-card * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-avatar {
+            width: 114px;
+            height: 114px;
+            border-radius: 26px;
             display: grid;
             place-items: center;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: white;
+            font-size: 2.45rem;
+            font-weight: 900;
+            box-shadow: 0 24px 50px rgba(124, 58, 237, 0.24);
+            margin-bottom: 4px;
+        }
+
+        .profile-card h3 {
+            margin: 0;
             color: white;
             font-size: 2rem;
-            font-weight: 700;
+        }
+
+        .profile-card p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.82);
+            line-height: 1.7;
+        }
+
+        .profile-info {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 14px;
+        }
+
+        .profile-info li {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 18px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .profile-info strong {
+            color: white;
         }
 
         .section h2 {
             margin-top: 0;
-            color: var(--bg);
+            color: white;
+            font-size: 2rem;
+        }
+
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 90px;
+            height: 4px;
+            margin: 18px 0 26px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
         }
 
         .grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
+            gap: 24px;
         }
 
-        .card {
-            background: #f8fafc;
-            padding: 16px;
-            border-radius: 14px;
-            border: 1px solid #e2e8f0;
+        .card,
+        .project,
+        .contact-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 26px;
+            padding: 26px;
+        }
+
+        .card h3,
+        .project h3,
+        .contact-card h3 {
+            margin-top: 0;
+            color: white;
+        }
+
+        .card p,
+        .project p,
+        .contact-card p {
+            margin: 0;
+            color: var(--muted);
         }
 
         .skills-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
             padding: 0;
+            margin: 0;
             list-style: none;
         }
 
         .skills-list li {
-            background: #dbeafe;
-            color: #1d4ed8;
-            padding: 8px 12px;
+            padding: 12px 16px;
             border-radius: 999px;
-            font-weight: 600;
+            background: rgba(124, 58, 237, 0.16);
+            color: #dbeafe;
+            border: 1px solid rgba(124, 58, 237, 0.24);
+            font-weight: 700;
+            font-size: 0.95rem;
         }
 
         .project-list {
             display: grid;
-            gap: 12px;
+            gap: 20px;
+            margin: 0;
         }
 
         .project {
-            padding: 14px;
-            background: #f8fafc;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .project::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(124, 58, 237, 0.14), transparent 34%);
+            pointer-events: none;
+            opacity: 0.95;
+        }
+
+        .project:hover {
+            transform: translateY(-4px);
+            border-color: rgba(124, 58, 237, 0.4);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .project h3,
+        .project p,
+        .project-tags {
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .project-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(124, 58, 237, 0.16);
+            color: #dbeafe;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .contact-card a {
+            color: var(--accent-2);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .contact-card strong {
+            color: white;
         }
 
         footer {
             text-align: center;
-            color: white;
-            padding: 20px 0 8px;
+            color: var(--muted);
+            padding: 18px 0 0;
             font-size: 0.95rem;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 980px) {
             .hero {
                 grid-template-columns: 1fr;
             }
 
-            .grid {
+            .grid,
+            .contact-grid,
+            .stats {
                 grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page {
+                padding: 24px 18px 36px;
             }
 
             nav {
-                flex-direction: column;
-                gap: 10px;
+                padding: 18px 20px;
+            }
+
+            .hero,
+            .section {
+                padding: 28px 22px;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
             }
         }
     </style>
 </head>
 <body>
-    <div class="page">
+    <div class='page'>
         <nav>
-            <h1 class="logo">My Portfolio</h1>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
+            <div class='brand'>
+                <span class='brand-mark'>AM</span>
+                <span>Aye Myat Mon</span>
+            </div>
+            <div class='nav-links'>
+                <a href='#about'>About</a>
+                <a href='#skills'>Skills</a>
+                <a href='#projects'>Projects</a>
+                <a href='#contact'>Contact</a>
             </div>
         </nav>
 
-        <section class="hero">
-            <div>
-                <span class="badge">Computer Science Student | 4th Year, Semester 2</span>
-                <h1>Hello, I’m a future software developer.</h1>
-                <p>I am passionate about building practical software solutions, solving problems with code, and learning new technologies every day. I enjoy web development, programming, and creating user-friendly digital experiences.</p>
-                <div class="btn-group">
-                    <a href="#projects" class="btn btn-primary">View My Projects</a>
-                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+        <section class='hero'>
+            <div class='hero-copy'>
+                <div class='eyebrow'>Web Developer | CS Student</div>
+                <h1>Designing user-friendly websites and polished digital experiences.</h1>
+                <p>I create responsive interfaces, reusable components, and clean frontend experiences using HTML, CSS, JavaScript, and modern web practices.</p>
+                <div class='btn-group'>
+                    <a href='#projects' class='btn btn-primary'>See My Work</a>
+                    <a href='#contact' class='btn btn-secondary'>Get In Touch</a>
+                </div>
+
+                <div class='stats'>
+                    <div class='stat'>
+                        <h4>12+</h4>
+                        <p>Projects completed</p>
+                    </div>
+                    <div class='stat'>
+                        <h4>4</h4>
+                        <p>Years of computer science study</p>
+                    </div>
+                    <div class='stat'>
+                        <h4>3</h4>
+                        <p>Core technologies</p>
+                    </div>
                 </div>
             </div>
-            <div class="profile-box">
-                <div class="avatar">CS</div>
-                <h3>Student Profile</h3>
-                <p>Focused on coding, teamwork, and continuous growth in technology.</p>
-            </div>
+
+            <aside class='profile-card'>
+                <div class='profile-avatar'>AM</div>
+                <h3>Aye Myat Mon</h3>
+                <p>Driven web developer focused on crafting intuitive interfaces, writing clean code, and building accessible user experiences with strong attention to detail.</p>
+                <ul class='profile-info'>
+                    <li><strong>Skillset</strong><span>HTML, CSS, JavaScript, SQL</span></li>
+                    <li><strong>Tools</strong><span>Git, VS Code, Chrome DevTools</span></li>
+                    <li><strong>Goal</strong><span>Launch modern web products and grow full-stack skills</span></li>
+                </ul>
+            </aside>
         </section>
 
-        <section id="about" class="section">
+        <section id='about' class='section about'>
             <h2>About Me</h2>
-            <div class="grid">
-                <div class="card">
+            <div class='grid'>
+                <div class='card'>
                     <h3>Who I Am</h3>
-                    <p>I am a fourth-year Computer Science student currently in Semester 2. I am interested in software engineering, web development, and emerging technologies that solve real-world problems.</p>
+                    <p>I am a fourth-year Computer Science student building web applications and interfaces that look great and feel intuitive. I enjoy solving problems with code and improving user experiences.</p>
                 </div>
-                <div class="card">
-                    <h3>What I Enjoy</h3>
-                    <p>I enjoy writing clean code, learning new programming languages, working on team projects, and turning ideas into functional applications.</p>
+                <div class='card'>
+                    <h3>What I Do</h3>
+                    <p>I specialize in frontend development, responsive design, and creating polished UI components. I also enjoy learning backend and database concepts to build complete solutions.</p>
                 </div>
             </div>
         </section>
 
-        <section id="skills" class="section">
+        <section id='skills' class='section skills'>
             <h2>Skills</h2>
-            <ul class="skills-list">
+            <ul class='skills-list'>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Responsive Design</li>
                 <li>Python</li>
                 <li>Java</li>
-                <li>HTML & CSS</li>
-                <li>JavaScript</li>
                 <li>SQL</li>
                 <li>Git & GitHub</li>
-                <li>Problem Solving</li>
-                <li>Teamwork</li>
             </ul>
         </section>
 
-        <section id="projects" class="section">
-            <h2>Projects</h2>
-            <div class="project-list">
-                <div class="project">
+        <section id='projects' class='section projects'>
+            <h2>Featured Projects</h2>
+            <div class='project-list'>
+                <div class='project'>
                     <h3>Student Management System</h3>
-                    <p>A simple web-based system for managing student records and academic information.</p>
+                    <p>A polished admin interface for managing student records, courses, and academic progress with clean navigation and responsive layout.</p>
+                    <div class='project-tags'>
+                        <span class='project-tag'>HTML</span>
+                        <span class='project-tag'>CSS</span>
+                        <span class='project-tag'>JavaScript</span>
+                    </div>
                 </div>
-                <div class="project">
-                    <h3>Personal Portfolio Website</h3>
-                    <p>A modern portfolio website designed to showcase skills, projects, and contact information.</p>
+                <div class='project'>
+                    <h3>Portfolio Website</h3>
+                    <p>A modern portfolio site designed to showcase skills, projects, and contact details with a sleek, responsive presentation.</p>
+                    <div class='project-tags'>
+                        <span class='project-tag'>Design</span>
+                        <span class='project-tag'>HTML</span>
+                        <span class='project-tag'>CSS</span>
+                    </div>
                 </div>
-                <div class="project">
+                <div class='project'>
                     <h3>Online Quiz App</h3>
-                    <p>A responsive quiz application built to test knowledge in a fun and interactive way.</p>
+                    <p>An interactive quiz experience with responsive controls, clear feedback, and a mobile-friendly layout for learning and assessment.</p>
+                    <div class='project-tags'>
+                        <span class='project-tag'>JavaScript</span>
+                        <span class='project-tag'>UI</span>
+                        <span class='project-tag'>Responsive</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="contact" class="section">
+        <section id='contact' class='section contact'>
             <h2>Contact</h2>
-            <p>If you would like to collaborate or connect, feel free to reach out.</p>
-            <p><strong>Email:</strong> yourname@studentmail.com</p>
-            <p><strong>Location:</strong> Your City, Country</p>
+            <p>If you would like to collaborate or connect, feel free to reach out. I am open to internships, freelance work, and team projects.</p>
+            <div class='contact-grid'>
+                <div class='contact-card'>
+                    <h3>Email</h3>
+                    <p><a href='mailto:ayemyatmon@example.com'>ayemyatmon@example.com</a></p>
+                </div>
+                <div class='contact-card'>
+                    <h3>GitHub</h3>
+                    <p><a href='https://github.com/ayemyatmon' target='_blank' rel='noreferrer'>github.com/ayemyatmon</a></p>
+                </div>
+                <div class='contact-card'>
+                    <h3>LinkedIn</h3>
+                    <p><a href='https://linkedin.com/in/ayemyatmon' target='_blank' rel='noreferrer'>linkedin.com/in/ayemyatmon</a></p>
+                </div>
+            </div>
         </section>
     </div>
 
-    <footer>
-        © 2026 My Portfolio. All rights reserved.
-    </footer>
+    <footer>© 2026 Aye Myat Mon. Crafted with HTML and CSS.</footer>
 </body>
 </html>
